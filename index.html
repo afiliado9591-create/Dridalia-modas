@@ -3,8 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dridalia Moda Feminina | Loja Oficial</title>
-<meta name="description" content="Moda feminina elegante, conjuntos e lançamentos na Dridalia.">
+<title>Dridalia | Moda Feminina Evangélica — Vestidos e Conjuntos</title>
+<meta name="description" content="Moda feminina evangélica com elegância e conforto: vestidos e conjuntos do P ao G1, envio para todo o Brasil, Pix e cartão pelo Mercado Pago e troca em até 7 dias.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dridalia Moda Feminina">
+<meta property="og:title" content="Dridalia | Moda Feminina Evangélica">
+<meta property="og:description" content="Vestidos e conjuntos do P ao G1, com elegância e conforto. Envio para todo o Brasil.">
+<meta property="og:url" content="https://www.dridalia.com.br/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://www.dridalia.com.br/">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -16,14 +23,14 @@
 <!-- POPUP -->
 <div x-show="cfg.popupAtivo && popup && (promo()||cfg.popupTitulo)" x-cloak class="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
   <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden relative">
-    <button @click="popup=false" class="absolute top-3 right-3 bg-gray-900/70 text-white w-8 h-8 rounded-full z-10"><i class="fa-solid fa-xmark"></i></button>
-    <img x-show="promo()||cfg.popupImagem" :src="promo()?(promo().imagens||[])[0]:cfg.popupImagem" class="w-full h-56 object-cover">
+    <button @click="fecharPopup()" aria-label="Fechar" class="absolute top-3 right-3 bg-gray-900/70 text-white w-8 h-8 rounded-full z-10"><i class="fa-solid fa-xmark"></i></button>
+    <img x-show="promo()||cfg.popupImagem" :src="promo()?(promo().imagens||[])[0]:cfg.popupImagem" :alt="promo()?promo().nome:'Oferta Dridalia'" class="w-full h-56 object-cover">
     <div class="p-6 text-center space-y-3">
       <span class="bg-rose-100 text-rose-800 text-[10px] font-bold px-3 py-1 rounded-full uppercase" x-text="cfg.popupTag||'Oferta Especial'"></span>
       <h3 class="text-xl font-bold" x-text="promo()?promo().nome:cfg.popupTitulo"></h3>
       <p class="text-lg font-extrabold text-rose-600" x-show="promo()" x-text="promo()&&brl(promo().preco)"></p>
       <p class="text-xs text-gray-600" x-text="promo()?promo().descricao:cfg.popupTexto"></p>
-      <button @click="promo()?(add(promo(),(promo().cores||[])[0],(promo().tamanhos||[])[0]),popup=false):(popup=false)" class="w-full py-3 bg-rose-600 text-white font-bold rounded-xl text-xs" x-text="promo()?'Comprar agora':'Aproveitar Agora'"></button>
+      <button @click="promo()?(add(promo(),(promo().cores||[])[0],(promo().tamanhos||[])[0]),fecharPopup()):fecharPopup()" class="w-full py-3 bg-rose-600 text-white font-bold rounded-xl text-xs" x-text="promo()?'Comprar agora':'Aproveitar Agora'"></button>
     </div>
   </div>
 </div>
@@ -95,6 +102,7 @@
         </div>
         <div class="p-4 space-y-3 flex-1 flex flex-col justify-between">
           <h2 class="font-bold" x-text="p.nome"></h2>
+          <p x-show="p.descricao" class="text-xs text-gray-600 leading-relaxed" x-text="p.descricao"></p>
           <div class="space-y-2 text-[11px]">
             <div class="flex justify-between items-center"><b class="text-gray-600">Tamanho</b>
               <div class="flex gap-1"><template x-for="t in (p.tamanhos||[])" :key="t"><button @click="tam=t" :class="tam===t?'bg-rose-600 text-white':'bg-gray-100'" class="px-2 py-0.5 rounded-md" x-text="t"></button></template></div></div>
@@ -102,8 +110,8 @@
               <div class="flex gap-1"><template x-for="c in (p.cores||[])" :key="c"><button @click="cor=c" :class="cor===c?'border-rose-600 text-rose-600 font-bold':'border-gray-200'" class="px-2 py-0.5 rounded-md border bg-white" x-text="c"></button></template></div></div>
           </div>
           <div>
-            <span class="text-xl font-extrabold" x-text="brl(p.preco)"></span>
-            <div class="grid gap-2 mt-2" :class="(p.faqs||[]).length?'grid-cols-2':'grid-cols-1'"><button x-show="(p.faqs||[]).length" @click="abrirChat(p)" class="py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold rounded-xl"><i class="fa-solid fa-comments mr-1"></i>Dúvidas</button><button @click="add(p,cor,tam)" class="py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl"><i class="fa-solid fa-cart-plus mr-1"></i>Comprar</button></div>
+            <span class="text-xl font-extrabold" x-text="brl(p.preco)"></span> <span class="text-[10px] text-gray-500">no Pix ou cartão</span>
+            <div class="grid gap-2 mt-2 grid-cols-2"><button @click="abrirChat(p)" class="py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold rounded-xl"><i class="fa-solid fa-comments mr-1"></i>Dúvidas</button><button @click="add(p,cor,tam)" class="py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl"><i class="fa-solid fa-cart-plus mr-1"></i>Comprar</button></div>
           </div>
         </div>
         <div x-show="user&&user.admin" class="bg-gray-900 p-2 flex flex-wrap gap-1 text-[10px] text-white">
@@ -126,7 +134,7 @@
       <p x-show="!itens.length" class="text-center text-gray-400 py-12 text-sm">Seu carrinho está vazio.</p>
       <template x-for="(it,n) in itens" :key="n">
         <div class="flex items-center gap-3 border-b pb-3">
-          <img :src="it.img" class="w-16 h-16 object-cover rounded-xl">
+          <img :src="it.img" :alt="it.nome" class="w-16 h-16 object-cover rounded-xl">
           <div class="flex-1 text-xs">
             <b x-text="it.nome"></b>
             <p class="text-gray-500" x-text="'Tam '+it.tam+' • '+it.cor"></p>
@@ -139,7 +147,7 @@
           <button @click="itens.splice(n,1);salvarCar()" class="text-gray-400"><i class="fa-solid fa-trash-can"></i></button>
         </div>
       </template>
-      <div x-show="itens.length&&bump()&&!itens.some(i=>i.bump)" class="bg-rose-50/70 p-3 rounded-2xl border border-rose-200 space-y-2">
+      <div x-show="itens.length&&bump()&&!itens.some(i=>i.bump)&&!itens.some(i=>i.id===bump().id)" class="bg-rose-50/70 p-3 rounded-2xl border border-rose-200 space-y-2">
           <p class="font-bold text-xs text-rose-900"><i class="fa-solid fa-gift text-rose-600 mr-1"></i>Você também pode gostar (oferta especial)</p>
           <div class="bg-white p-2 rounded-xl border flex items-center gap-2">
             <img :src="bump()&&(bump().imagens||[])[0]" class="w-14 h-14 object-cover rounded-lg flex-none">
@@ -152,7 +160,8 @@
         <h4 class="font-bold text-xs"><i class="fa-solid fa-location-dot text-rose-600 mr-1"></i>Entrega</h4>
         <div class="grid grid-cols-2 gap-2">
           <input x-model="end.nome" placeholder="Nome completo" class="p-2 border rounded-xl text-xs">
-          <input x-model="end.email" type="email" placeholder="E-mail" class="p-2 border rounded-xl text-xs">
+          <input x-model="end.email" type="email" placeholder="E-mail" autocomplete="email" class="p-2 border rounded-xl text-xs">
+          <input x-model="end.telefone" type="tel" placeholder="WhatsApp (com DDD)" autocomplete="tel" inputmode="tel" class="p-2 border rounded-xl text-xs col-span-2">
         </div>
         <div class="grid grid-cols-3 gap-2">
           <input x-model="end.cep" @input="cep()" placeholder="CEP" inputmode="numeric" class="p-2 border rounded-xl text-xs">
@@ -176,6 +185,7 @@
       <div class="flex justify-between text-xs"><span>Frete</span><b x-text="freteSel?brl(frete):'informe o CEP'"></b></div>
       <div class="flex justify-between"><b>Total</b><b class="text-xl text-rose-600" x-text="brl(subtotal()+frete)"></b></div>
       <button @click="pagar()" :disabled="pagando||!freteSel" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold text-xs rounded-xl"><i class="fa-solid fa-lock mr-1"></i><span x-text="pagando?'Aguarde...':'PAGAR COM MERCADO PAGO'"></span></button>
+      <p class="text-center text-[10px] text-gray-500">Pix ou cartão de crédito, com a segurança do Mercado Pago. Troca ou devolução em até 7 dias após o recebimento.</p>
     </div>
   </div>
 </div>
@@ -309,7 +319,7 @@
     </div>
     <!-- cartão do produto -->
     <div class="bg-white p-3 border-b shadow-sm flex gap-3" x-show="chat.p">
-      <img :src="chat.p&&(chat.p.imagens||[])[0]" class="w-20 h-24 object-cover rounded-xl flex-none">
+      <img :src="chat.p&&(chat.p.imagens||[])[0]" :alt="chat.p&&chat.p.nome" class="w-20 h-24 object-cover rounded-xl flex-none">
       <div class="flex-1 min-w-0 space-y-1.5">
         <p class="font-bold text-sm truncate" x-text="chat.p&&chat.p.nome"></p>
         <p class="text-lg font-extrabold text-rose-600" x-text="chat.p&&brl(chat.p.preco)"></p>
@@ -360,7 +370,7 @@
   </div>
 </div>
 
-<footer class="bg-white border-t py-8 mt-16 text-center text-xs text-gray-500"><b class="text-gray-800" x-text="cfg.nomeLoja+' © '+new Date().getFullYear()"></b></footer>
+<footer class="bg-white border-t py-8 mt-16 text-center text-xs text-gray-500 space-y-1"><b class="text-gray-800" x-text="cfg.nomeLoja+' © '+new Date().getFullYear()"></b><p>Moda feminina evangélica • Tamanhos do P ao G1 • Envio para todo o Brasil</p><p>Pix e cartão pelo Mercado Pago • Troca ou devolução em até 7 dias após o recebimento</p></footer>
 
 <script>
 const API='https://dridalia-api.bmlimp8.workers.dev/api/';
@@ -369,15 +379,15 @@ function loja(){return{
   produtos:[],paginas:[],user:null,carregando:true,
   menu:false,pag:null,conta:false,carrinho:false,popup:true,modo:'login',aba:'afiliado',erro:'',pagando:false,ocupado:false,share:null,falando:null,afs:[],busca:'',vozChat:false,faqEd:null,chat:{p:null,txt:'',msgs:[]},
   f:{nome:'',email:'',senha:''},itens:[],frete:0,opcoes:[],freteSel:null,calculando:false,freteErro:'',
-  end:{nome:'',email:'',cep:'',rua:'',numero:'',bairro:'',cidade:'',uf:''},
+  end:{nome:'',email:'',telefone:'',cep:'',rua:'',numero:'',bairro:'',cidade:'',uf:''},
   pf:{id:null,nome:'',preco:null,descricao:'',tamanhos:'P,M,G,GG',cores:'',imagens:['','','','','']},
   nf:{titulo:'',imagem:'',descricao:'',link:''},
   af:{cliques:0,vendas:0,comissao:0,pendente:0,pct:0,bloqueado:false},
   aj:{mpPublicKey:'',mpToken:'',mpTokenOk:false,freteEmpresa:'superfrete',freteToken:'',freteTokenOk:false,comissaoPct:0,pacote:{altura:8,largura:20,comprimento:28,peso:0.6},regras:[],nr:{cidade:'',uf:'',valor:null},enderecoLoja:{cep:'',rua:'',numero:'',bairro:'',cidade:'',uf:''}},
   politicas:[
-    {titulo:'Política de Privacidade',descricao:'Respeitamos a sua privacidade e usamos seus dados apenas para processar pedidos e atendimento.'},
-    {titulo:'Frete e Entrega',descricao:'Enviamos para todo o Brasil via Super Frete e Correios, em até 24h úteis após a confirmação do pagamento.'},
-    {titulo:'Trocas e Devoluções',descricao:'Você tem até 7 dias corridos após o recebimento para solicitar troca ou devolução.'}],
+    {titulo:'Política de Privacidade',descricao:'Coletamos apenas os dados necessários para processar o seu pedido e atender você (nome, e-mail, telefone e endereço de entrega). Não vendemos seus dados. Eles são compartilhados somente com quem é necessário para concluir a compra e a entrega, como o Mercado Pago (pagamento) e a transportadora/Correios (envio). Você pode pedir a correção ou a exclusão dos seus dados pelo canal de atendimento da loja.'},
+    {titulo:'Frete e Entrega',descricao:'Enviamos para todo o Brasil. O valor do frete e o prazo de entrega são calculados no carrinho pelo seu CEP, antes do pagamento — o prazo varia conforme a sua cidade e a opção de envio escolhida. Confira o prazo estimado exibido no carrinho antes de finalizar a compra.'},
+    {titulo:'Trocas e Devoluções',descricao:'Você tem até 7 dias corridos após o recebimento para solicitar a troca ou a devolução, conforme o Código de Defesa do Consumidor. A peça deve estar sem uso e com a etiqueta. Para solicitar, fale com a loja pelo canal de atendimento informando o número do pedido e o motivo. Após recebermos e conferirmos a peça, fazemos a troca ou o reembolso pelo mesmo meio de pagamento.'}],
 
   async api(path,method='GET',body){
     const h={};const t=localStorage.getItem('dri_token');if(t)h.authorization='Bearer '+t;
@@ -387,11 +397,11 @@ function loja(){return{
     const d=await r.json().catch(()=>({}));
     if(!r.ok)throw new Error(d.erro||'Erro '+r.status);return d},
 
-  async init(){try{this.vozChat=localStorage.getItem('dri_voz')==='1'}catch(e){}
+  async init(){try{this.vozChat=localStorage.getItem('dri_voz')==='1';if(sessionStorage.getItem('dri_popup'))this.popup=false}catch(e){}
    
     try{this.itens=JSON.parse(localStorage.getItem('dri_car')||'[]');this.end=JSON.parse(localStorage.getItem('dri_end')||'null')||this.end}catch(e){}
     const q=new URLSearchParams(location.search);if(q.get('ref'))localStorage.setItem('dri_ref',q.get('ref'));
-    try{const d=await this.api('store');this.produtos=d.produtos;this.paginas=d.paginas;Object.assign(this.cfg,d.config);}catch(e){console.error(e)}
+    try{const d=await this.api('store');this.produtos=this.arrumar(d.produtos);const pid=q.get('prod');if(pid)this.produtos.sort((a,b)=>(b.id==pid)-(a.id==pid));this.paginas=d.paginas;Object.assign(this.cfg,d.config);}catch(e){console.error(e)}
     this.carregando=false;
     if(localStorage.getItem('dri_token')){try{this.user=(await this.api('me')).user}catch(e){localStorage.removeItem('dri_token')}}
     this.api('click','POST',{ref:q.get('ref'),prod:q.get('prod')}).catch(()=>{});
@@ -421,6 +431,7 @@ function loja(){return{
     try{const d=await (await fetch('https://viacep.com.br/ws/'+c+'/json/')).json();if(!d.erro)Object.assign(this.end,{rua:d.logradouro,bairro:d.bairro,cidade:d.localidade,uf:d.uf})}catch(e){}this.cotar()},
   async pagar(){const e=this.end;
     if(!e.nome||!e.email||!e.cep||!e.rua||!e.numero||!e.cidade||!e.uf)return alert('Preencha o endereço de entrega.');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.email.trim()))return alert('Confira o e-mail: ele é usado para confirmar o pedido.');
     this.pagando=true;localStorage.setItem('dri_end',JSON.stringify(e));
     try{const d=await this.api('checkout','POST',{itens:this.itens.map(i=>({id:i.id,qtd:i.qtd,cor:i.cor,tam:i.tam,bump:!!i.bump})),endereco:e,freteId:this.freteSel,ref:localStorage.getItem('dri_ref')});
       location.href=d.url}catch(x){alert(x.message);this.pagando=false}},
@@ -437,7 +448,9 @@ function loja(){return{
     try{await this.api('page','POST',this.nf);this.nf={titulo:'',imagem:'',descricao:'',link:''};await this.recarregar()}catch(e){alert(e.message)}},
   async excluirPag(id){try{await this.api('page/'+id,'DELETE');await this.recarregar()}catch(e){alert(e.message)}},
   async salvarCfg(){try{await this.api('config','POST',this.cfg);alert('Loja salva!')}catch(e){alert(e.message)}},
-  async recarregar(){const d=await this.api('store');this.produtos=d.produtos;this.paginas=d.paginas},
+  async recarregar(){const d=await this.api('store');this.produtos=this.arrumar(d.produtos);this.paginas=d.paginas},
+  fecharPopup(){this.popup=false;try{sessionStorage.setItem('dri_popup','1')}catch(e){}},
+  arrumar(ps){const cor=c=>{c=String(c||'').trim().replace(/marron/gi,'marrom');return c?c[0].toUpperCase()+c.slice(1).toLowerCase():c};return (ps||[]).map(p=>({...p,nome:String(p.nome||'').replace(/Sndra/gi,'Sandra').replace(/\s+/g,' ').trim(),cores:[...new Set((p.cores||[]).map(cor))]}))},
   promo(){return this.produtos.find(x=>x.id==this.cfg.popupProdutoId)},
   async promover(p){if(!confirm('Mostrar "'+p.nome+'" no pop-up de promoção?'))return;
     try{await this.api('config','POST',{popupProdutoId:p.id,popupAtivo:true});this.cfg.popupProdutoId=p.id;this.cfg.popupAtivo=true;this.popup=true}catch(e){alert(e.message)}},
