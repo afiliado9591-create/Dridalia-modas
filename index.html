@@ -89,7 +89,7 @@
   <p x-show="!carregando && !produtos.length" class="text-center text-sm text-gray-400 py-12">Nenhum produto cadastrado ainda.</p>
   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
     <template x-for="p in produtos" :key="p.id">
-      <article class="bg-white rounded-2xl shadow-sm border overflow-hidden flex flex-col" x-data="{i:0,cor:(p.cores||[])[0]||'',tam:(p.tamanhos||[])[0]||''}">
+      <article class="bg-white rounded-2xl shadow-sm border overflow-hidden flex flex-col" x-data="{i:0,cor:'',tam:''}">
         <div class="relative ap bg-gray-100">
           <div class="absolute inset-0 flex overflow-x-auto snap-x snap-mandatory sc" style="scrollbar-width:none" @scroll="i=Math.round($el.scrollLeft/$el.clientWidth)">
             <template x-for="(im,n) in (p.imagens||[])" :key="n"><img :src="im" :alt="p.nome" class="w-full h-full object-cover flex-none snap-center" loading="lazy"></template>
@@ -107,11 +107,11 @@
             <div class="flex justify-between items-center"><b class="text-gray-600">Tamanho</b>
               <div class="flex gap-1"><template x-for="t in (p.tamanhos||[])" :key="t"><button @click="tam=t" :class="tam===t?'bg-rose-600 text-white':'bg-gray-100'" class="px-2 py-0.5 rounded-md" x-text="t"></button></template></div></div>
             <div class="flex justify-between items-center"><b class="text-gray-600">Cor</b>
-              <div class="flex gap-1"><template x-for="c in (p.cores||[])" :key="c"><button @click="cor=c" :class="cor===c?'border-rose-600 text-rose-600 font-bold':'border-gray-200'" class="px-2 py-0.5 rounded-md border bg-white" x-text="c"></button></template></div></div>
+              <div class="flex gap-1"><template x-for="c in (p.cores||[])" :key="c"><button @click="cor=c" :class="cor===c?'bg-rose-600 text-white border-rose-600 font-bold':'border-gray-200 bg-white'" class="px-2 py-0.5 rounded-md border" x-text="c"></button></template></div></div>
           </div>
           <div>
             <span class="text-xl font-extrabold" x-text="brl(p.preco)"></span> <span class="text-[10px] text-gray-500">no Pix ou cartão</span>
-            <div class="grid gap-2 mt-2 grid-cols-2"><button @click="abrirChat(p)" class="py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold rounded-xl"><i class="fa-solid fa-comments mr-1"></i>Dúvidas</button><button @click="add(p,cor,tam)" class="py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl"><i class="fa-solid fa-cart-plus mr-1"></i>Comprar</button></div>
+            <div class="grid gap-2 mt-2 grid-cols-2"><button @click="abrirChat(p,cor,tam)" class="py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold rounded-xl"><i class="fa-solid fa-comments mr-1"></i>Dúvidas</button><button @click="add(p,cor,tam)" class="py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl"><i class="fa-solid fa-cart-plus mr-1"></i>Comprar</button></div>
           </div>
         </div>
         <div x-show="user&&user.admin" class="bg-gray-900 p-2 flex flex-wrap gap-1 text-[10px] text-white">
@@ -159,22 +159,23 @@
         <div x-show="itens.length" class="bg-gray-50 p-4 rounded-2xl border space-y-2">
         <h4 class="font-bold text-xs"><i class="fa-solid fa-location-dot text-rose-600 mr-1"></i>Entrega</h4>
         <div class="grid grid-cols-2 gap-2">
-          <input x-model="end.nome" placeholder="Nome completo" class="p-2 border rounded-xl text-xs">
-          <input x-model="end.email" type="email" placeholder="E-mail" autocomplete="email" class="p-2 border rounded-xl text-xs">
-          <input x-model="end.telefone" type="tel" placeholder="WhatsApp (com DDD)" autocomplete="tel" inputmode="tel" class="p-2 border rounded-xl text-xs col-span-2">
+          <input x-model="end.nome" placeholder="Nome completo *" aria-label="Nome completo" autocomplete="name" class="p-2 border rounded-xl text-xs">
+          <input x-model="end.email" type="email" placeholder="E-mail *" aria-label="E-mail" autocomplete="email" class="p-2 border rounded-xl text-xs">
+          <input x-model="end.telefone" type="tel" placeholder="WhatsApp (com DDD) *" aria-label="WhatsApp com DDD" autocomplete="tel" inputmode="tel" class="p-2 border rounded-xl text-xs col-span-2">
         </div>
         <div class="grid grid-cols-3 gap-2">
-          <input x-model="end.cep" @input="cep()" placeholder="CEP" inputmode="numeric" class="p-2 border rounded-xl text-xs">
-          <input x-model="end.rua" placeholder="Rua" class="p-2 border rounded-xl text-xs col-span-2">
+          <input x-model="end.cep" @input="cep()" placeholder="CEP *" aria-label="CEP" autocomplete="postal-code" inputmode="numeric" class="p-2 border rounded-xl text-xs">
+          <input x-model="end.rua" placeholder="Rua/Avenida *" aria-label="Rua ou avenida" autocomplete="street-address" class="p-2 border rounded-xl text-xs col-span-2">
         </div>
         <div class="grid grid-cols-3 gap-2">
-          <input x-model="end.numero" placeholder="Nº" class="p-2 border rounded-xl text-xs">
-          <input x-model="end.bairro" placeholder="Bairro" class="p-2 border rounded-xl text-xs col-span-2">
+          <input x-model="end.numero" placeholder="Nº *" aria-label="Número" class="p-2 border rounded-xl text-xs">
+          <input x-model="end.bairro" placeholder="Bairro *" aria-label="Bairro" class="p-2 border rounded-xl text-xs col-span-2">
         </div>
         <div class="grid grid-cols-3 gap-2">
-          <input x-model="end.cidade" placeholder="Cidade" class="p-2 border rounded-xl text-xs col-span-2">
-          <input x-model="end.uf" maxlength="2" placeholder="UF" class="p-2 border rounded-xl text-xs uppercase">
+          <input x-model="end.cidade" placeholder="Cidade *" aria-label="Cidade" autocomplete="address-level2" class="p-2 border rounded-xl text-xs col-span-2">
+          <input x-model="end.uf" maxlength="2" placeholder="UF *" aria-label="Estado (UF)" autocomplete="address-level1" class="p-2 border rounded-xl text-xs uppercase">
         </div>
+        <input x-model="end.complemento" placeholder="Complemento (opcional: apto, bloco, referência)" aria-label="Complemento" class="w-full p-2 border rounded-xl text-xs">
         <p x-show="calculando" class="text-xs text-gray-500">Calculando frete...</p>
         <p x-show="freteErro" class="text-xs text-red-600" x-text="freteErro"></p>
         <template x-for="o in opcoes" :key="o.id"><label class="flex items-center justify-between bg-white border rounded-xl p-2 text-xs cursor-pointer"><span class="flex items-center gap-2"><input type="radio" name="fr" :value="o.id" x-model="freteSel" @change="frete=o.preco"><b x-text="o.nome"></b><span class="text-gray-500" x-text="o.prazo?('até '+o.prazo+' dias úteis'):''"></span></span><b x-text="brl(o.preco)"></b></label></template>
@@ -183,8 +184,9 @@
     <div class="p-4 border-t bg-gray-50 space-y-2" x-show="itens.length">
       <div class="flex justify-between text-xs"><span>Subtotal</span><b x-text="brl(subtotal())"></b></div>
       <div class="flex justify-between text-xs"><span>Frete</span><b x-text="freteSel?brl(frete):'informe o CEP'"></b></div>
-      <div class="flex justify-between"><b>Total</b><b class="text-xl text-rose-600" x-text="brl(subtotal()+frete)"></b></div>
+      <div class="flex justify-between"><b x-text="freteSel?'Total':'Total sem frete'"></b><b class="text-xl text-rose-600" x-text="brl(subtotal()+frete)"></b></div>
       <button @click="pagar()" :disabled="pagando||!freteSel" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold text-xs rounded-xl"><i class="fa-solid fa-lock mr-1"></i><span x-text="pagando?'Aguarde...':'PAGAR COM MERCADO PAGO'"></span></button>
+      <p x-show="!freteSel" class="text-center text-[10px] text-gray-500">Informe o CEP e escolha o frete para liberar o pagamento.</p>
       <p class="text-center text-[10px] text-gray-500">Pix ou cartão de crédito, com a segurança do Mercado Pago. Troca ou devolução em até 7 dias após o recebimento.</p>
     </div>
   </div>
@@ -324,10 +326,10 @@
         <p class="font-bold text-sm truncate" x-text="chat.p&&chat.p.nome"></p>
         <p class="text-lg font-extrabold text-rose-600" x-text="chat.p&&brl(chat.p.preco)"></p>
         <div class="flex gap-1.5 text-[11px]">
-          <select x-model="chat.tam" class="border rounded-lg p-1 bg-white"><template x-for="t in (chat.p?(chat.p.tamanhos||[]):[])" :key="t"><option :value="t" x-text="t"></option></template></select>
-          <select x-model="chat.cor" class="border rounded-lg p-1 bg-white"><template x-for="c in (chat.p?(chat.p.cores||[]):[])" :key="c"><option :value="c" x-text="c"></option></template></select>
+          <select x-model="chat.tam" class="border rounded-lg p-1 bg-white" aria-label="Tamanho"><option value="">Tamanho</option><template x-for="t in (chat.p?(chat.p.tamanhos||[]):[])" :key="t"><option :value="t" x-text="t"></option></template></select>
+          <select x-model="chat.cor" class="border rounded-lg p-1 bg-white" aria-label="Cor"><option value="">Cor</option><template x-for="c in (chat.p?(chat.p.cores||[]):[])" :key="c"><option :value="c" x-text="c"></option></template></select>
         </div>
-        <button @click="add(chat.p,chat.cor,chat.tam);fecharChat()" class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-cart-plus mr-1"></i>Compre aqui</button>
+        <button @click="if(add(chat.p,chat.cor,chat.tam))fecharChat()" class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl"><i class="fa-solid fa-cart-plus mr-1"></i>Compre aqui</button>
       </div>
     </div>
     <!-- mensagens -->
@@ -358,6 +360,7 @@
   <div class="bg-white w-full max-w-md rounded-t-3xl p-5 space-y-3">
     <div class="flex justify-between items-center"><b>Compartilhe e ganhe comissão</b><button @click="share=null"><i class="fa-solid fa-xmark text-xl"></i></button></div>
     <p class="text-xs text-gray-500" x-text="share&&share.nome"></p>
+    <p class="text-[11px] text-gray-500">O link já vai com o seu código de afiliada: você ganha comissão nas vendas feitas por ele.</p>
     <div class="grid grid-cols-3 gap-3 text-center text-[11px] font-semibold">
       <button @click="redes('whatsapp')" class="p-3 bg-gray-50 rounded-2xl"><i class="fa-brands fa-whatsapp text-3xl text-green-500"></i><br>WhatsApp</button>
       <button @click="redes('facebook')" class="p-3 bg-gray-50 rounded-2xl"><i class="fa-brands fa-facebook text-3xl text-blue-600"></i><br>Facebook</button>
@@ -379,7 +382,7 @@ function loja(){return{
   produtos:[],paginas:[],user:null,carregando:true,
   menu:false,pag:null,conta:false,carrinho:false,popup:true,modo:'login',aba:'afiliado',erro:'',pagando:false,ocupado:false,share:null,falando:null,afs:[],busca:'',vozChat:false,faqEd:null,chat:{p:null,txt:'',msgs:[]},
   f:{nome:'',email:'',senha:''},itens:[],frete:0,opcoes:[],freteSel:null,calculando:false,freteErro:'',
-  end:{nome:'',email:'',telefone:'',cep:'',rua:'',numero:'',bairro:'',cidade:'',uf:''},
+  end:{nome:'',email:'',telefone:'',cep:'',rua:'',numero:'',complemento:'',bairro:'',cidade:'',uf:''},
   pf:{id:null,nome:'',preco:null,descricao:'',tamanhos:'P,M,G,GG',cores:'',imagens:['','','','','']},
   nf:{titulo:'',imagem:'',descricao:'',link:''},
   af:{cliques:0,vendas:0,comissao:0,pendente:0,pct:0,bloqueado:false},
@@ -413,9 +416,9 @@ function loja(){return{
     localStorage.setItem('dri_token',d.token);this.user=d.user;this.f={nome:'',email:'',senha:''};this.aba='afiliado'}catch(e){this.erro=e.message}this.ocupado=false},
   async sair(){try{await this.api('logout','POST')}catch(e){}localStorage.removeItem('dri_token');this.user=null;this.conta=false},
   // carrinho
-  add(p,cor,tam){const i=this.itens.findIndex(x=>x.id===p.id&&x.cor===cor&&x.tam===tam&&!x.bump);
+  add(p,cor,tam){if((p.tamanhos||[]).length&&!tam){alert('Escolha o tamanho antes de comprar.');return false}if((p.cores||[]).length&&!cor){alert('Escolha a cor antes de comprar. A foto pode mostrar outra cor.');return false}const i=this.itens.findIndex(x=>x.id===p.id&&x.cor===cor&&x.tam===tam&&!x.bump);
     if(i>-1)this.itens[i].qtd++;else this.itens.push({id:p.id,nome:p.nome,preco:p.preco,img:(p.imagens||[])[0],cor:cor||'Padrão',tam:tam||'Único',qtd:1});
-    this.salvarCar();this.carrinho=true},
+    this.salvarCar();this.carrinho=true;return true},
   qtd(n,v){this.itens[n].qtd+=v;if(this.itens[n].qtd<=0)this.itens.splice(n,1);this.salvarCar()},
   qtdTotal(){return this.itens.reduce((a,i)=>a+i.qtd,0)},
   subtotal(){return this.itens.reduce((a,i)=>a+i.preco*i.qtd,0)},
@@ -424,13 +427,14 @@ function loja(){return{
     if(c.length!==8||!this.itens.length){this.opcoes=[];this.freteSel=null;this.frete=0;return}
     this.calculando=true;this.freteErro='';
     try{const d=await this.api('frete','POST',{cep:c,itens:this.itens.map(i=>({id:i.id,qtd:i.qtd}))});
-      this.opcoes=d.opcoes;const m=[...d.opcoes].sort((a,b)=>a.preco-b.preco)[0];this.freteSel=m.id;this.frete=m.preco}
+      this.opcoes=[...(d.opcoes||[])].sort((a,b)=>a.preco-b.preco);const m=this.opcoes[0];if(!m)throw new Error('Frete indisponível para este CEP. Fale com a loja no WhatsApp.');this.freteSel=m.id;this.frete=m.preco}
     catch(e){this.opcoes=[];this.freteSel=null;this.frete=0;this.freteErro=e.message}
     this.calculando=false},
-  async cep(){const c=this.end.cep.replace(/\D/g,'');if(c.length!==8)return;
+  async cep(){const c=this.end.cep.replace(/\D/g,'');if(c.length!==8){this.opcoes=[];this.freteSel=null;this.frete=0;return}
     try{const d=await (await fetch('https://viacep.com.br/ws/'+c+'/json/')).json();if(!d.erro)Object.assign(this.end,{rua:d.logradouro,bairro:d.bairro,cidade:d.localidade,uf:d.uf})}catch(e){}this.cotar()},
   async pagar(){const e=this.end;
-    if(!e.nome||!e.email||!e.cep||!e.rua||!e.numero||!e.cidade||!e.uf)return alert('Preencha o endereço de entrega.');
+    if(!e.nome||!e.email||!e.cep||!e.rua||!e.numero||!e.cidade||!e.uf)return alert('Preencha os campos com * do endereço de entrega.');
+    if((e.telefone||'').replace(/\D/g,'').length<10)return alert('Informe seu WhatsApp com DDD: é por ele que a loja confirma o pedido.');
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.email.trim()))return alert('Confira o e-mail: ele é usado para confirmar o pedido.');
     this.pagando=true;localStorage.setItem('dri_end',JSON.stringify(e));
     try{const d=await this.api('checkout','POST',{itens:this.itens.map(i=>({id:i.id,qtd:i.qtd,cor:i.cor,tam:i.tam,bump:!!i.bump})),endereco:e,freteId:this.freteSel,ref:localStorage.getItem('dri_ref')});
@@ -472,7 +476,7 @@ function loja(){return{
   fecharChat(){this.chat.p=null;if('speechSynthesis' in window)speechSynthesis.cancel()},
   abrirFaq(p){this.faqEd={id:p.id,nome:p.nome,faqs:(p.faqs||[]).map(f=>({pergunta:f.pergunta||'',resposta:f.resposta||''}))}},
   async salvarFaq(){const e=this.faqEd;try{await this.api('faqs','POST',{id:e.id,faqs:e.faqs});await this.recarregar();this.faqEd=null;alert('Chatbot salvo!')}catch(x){alert(x.message)}},
-  abrirChat(p){this.chat={p,txt:'',digitando:false,tam:(p.tamanhos||[])[0]||'',cor:(p.cores||[])[0]||'',msgs:[{t:'Olá! Escolha uma pergunta abaixo ou digite sua dúvida sobre "'+p.nome+'".'}]}},
+  abrirChat(p,cor,tam){this.chat={p,txt:'',digitando:false,tam:tam||'',cor:cor||'',msgs:[{t:'Olá! Escolha uma pergunta abaixo ou digite sua dúvida sobre "'+p.nome+'".'}]}},
   perguntar(q){q=(q||'').trim();if(!q)return;const faqs=this.chat.p.faqs||[];
     const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2);
     let best=faqs.find(f=>f.pergunta===q),bs=0;
